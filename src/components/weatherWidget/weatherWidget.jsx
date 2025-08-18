@@ -112,33 +112,50 @@ const WeatherWidget = () => {
         weatherStyles[weatherIcon] || "bg-gray-200"
       }`}
     >
-      <div>
+      <div className="flex flex-col">
         <input
           value={city}
           onChange={(e) => setCity(e.target.value)}
           type="text"
         />
-        <button onClick={handleWeather}>Показать погоду</button>
+        <button className="mt-2" onClick={handleWeather}>
+          Показать погоду
+        </button>
       </div>
-      <div>
-        <p>
-          {resCity}, {county}
-        </p>
-        <p>Температура: {temperature}</p>
-        <p>Ощущается как: {feelsLike}</p>
-        <p>{weatherDescription}</p>
-        <img
-          src={`https://openweathermap.org/img/wn/${weatherIcon}@2x.png`}
-          alt={weatherDescription}
-          className="w-20 h-20"
-        />
-        <p>Влажность: {humidity}</p>
-        <p>Давление: {pressure}</p>
-        <p>Скорость ветра: {windSpeed}</p>
-        <p>Направление ветра: {windDeg}</p>
-        <p>Облачность: {clouds}</p>
-        <p>Видимость: {visibility}</p>
+      <div className="flex justify-center items-center">
+        <div>
+          <h2 className="text-2xl font-bold">
+            {resCity}, {county}
+          </h2>
+          <p className="text-6xl font-semibold">Температура: {temperature}</p>
+          <p className="mt-2 text-gray-960">Ощущается как: {feelsLike}</p>
+        </div>
+        <div className="flex flex-col items-center">
+          <img
+            src={`https://openweathermap.org/img/wn/${weatherIcon}@2x.png`}
+            alt={weatherDescription}
+            className="w-20 h-20 mt-7 ml-4"
+          />
+          <p className="capitalize ml-4">{weatherDescription}</p>
+        </div>
       </div>
+      <div className="grid grid-cols-2 gap-4 mt-6">
+        <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
+          <p>Влажность: {humidity}</p>
+          <p>Давление: {pressure}</p>
+        </div>
+        <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
+          <p>Скорость ветра: {windSpeed}</p>
+          <p>Направление ветра: {windDeg}</p>
+        </div>
+        <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
+          <p>Облачность: {clouds}</p>
+          <p>Видимость: {visibility}</p>
+        </div>
+      </div>
+      {/* <p>Восход: {sunrise}</p>
+        <p>Закат: {sunset}</p>
+        <p>{dt}</p> */}
     </div>
   );
 };
