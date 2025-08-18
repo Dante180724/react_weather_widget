@@ -18,6 +18,11 @@ function toKm(b) {
   return resultDist;
 }
 
+function formatTime(unix) {
+  const date = new Date(unix * 1000); // умножаем на 1000, т.к. timestamp в секундах
+  return date.toLocaleTimeString("ru-RU", { hour12: false });
+}
+
 const WeatherWidget = () => {
   const [city, setCity] = useState("");
   const [loading, setLoading] = useState(false);
@@ -62,9 +67,9 @@ const WeatherWidget = () => {
           windDeg: json.wind.deg,
           clouds: json.clouds.all + " %",
           visibility: toKm(json.visibility),
-          sunrise: json.sys.sunrise,
-          sunset: json.sys.sunset,
-          dt: json.dt,
+          sunrise: formatTime(json.sys.sunrise),
+          sunset: formatTime(json.sys.sunset),
+          dt: formatTime(json.dt),
         });
       });
       if (res.status !== 200) {
