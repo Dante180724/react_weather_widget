@@ -3,6 +3,7 @@ import { useState } from "react";
 import { weatherStyles } from "./weatherStyles";
 import { API_KEY } from "../../constans/API_KEY";
 import LoadingRing from "../LoadingRing/LoadingRing.jsx";
+import ErrorModal from "../ErrorModal/ErrorModal.jsx";
 
 function toCelsius(n) {
   const result = Math.round(Number(n) - 273.15) + " °C";
@@ -28,6 +29,7 @@ const WeatherWidget = () => {
   const [city, setCity] = useState("");
   const [loading, setLoading] = useState(false);
   const [firstLoad, setFirstLoad] = useState(false);
+  const [showError, setShowError] = useState(false);
   const [weatherData, setWeatherData] = useState({
     city: "",
     resCity: "",
@@ -74,7 +76,7 @@ const WeatherWidget = () => {
         });
       });
       if (res.status !== 200) {
-        alert("Ошибка");
+        setShowError(true);
         setFirstLoad(false);
       }
 
@@ -164,6 +166,12 @@ hover:bg-white/30 transition mt-2"
           thickness={6}
           colorClass="text-blue-500"
           label="Загрузка..."
+        />
+      )}
+      {showError && (
+        <ErrorModal
+          message="Что-то пошло не так при загрузке данных!"
+          onClose={() => setShowError(false)}
         />
       )}
     </div>
