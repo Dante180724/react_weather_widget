@@ -69,12 +69,12 @@ const WeatherWidget = () => {
   const API_KEY = "5d66b8da3b55de16f8dbfa60ac079269";
 
   function toCelsius(n) {
-    const result = Math.round(Number(n) - 273.15);
+    const result = Math.round(Number(n) - 273.15) + " °C";
     return result;
   }
 
   function toMmHg(a) {
-    const resultPressure = Math.round(a * 0.750062);
+    const resultPressure = Math.round(a * 0.750062) + " мм.рт.ст";
     return resultPressure;
   }
 
@@ -90,9 +90,9 @@ const WeatherWidget = () => {
         setFeelsLike(toCelsius(json.main.feels_like));
         setWeatherDescription(json.weather[0].description);
         setWeatherIcon(json.weather[0].icon);
-        setHumidity(json.main.humidity);
+        setHumidity(json.main.humidity + " %");
         setPressure(toMmHg(json.main.pressure));
-        setWindSpeed(json.wind.speed);
+        setWindSpeed(json.wind.speed + " м/с");
         setWindDeg(json.wind.deg);
         setClouds(json.clouds.all);
         setVisibility(json.visibility);
@@ -118,7 +118,12 @@ const WeatherWidget = () => {
           onChange={(e) => setCity(e.target.value)}
           type="text"
         />
-        <button className="mt-2" onClick={handleWeather}>
+        <button
+          className="w-full rounded-full py-2 text-white font-medium 
+bg-white/20 backdrop-blur-md border border-white/30 
+hover:bg-white/30 transition"
+          onClick={handleWeather}
+        >
           Показать погоду
         </button>
       </div>
@@ -127,7 +132,7 @@ const WeatherWidget = () => {
           <h2 className="text-2xl font-bold">
             {resCity}, {county}
           </h2>
-          <p className="text-6xl font-semibold">Температура: {temperature}</p>
+          <p className="text-6xl font-semibold"> {temperature}</p>
           <p className="mt-2 text-gray-960">Ощущается как: {feelsLike}</p>
         </div>
         <div className="flex flex-col items-center">
@@ -152,10 +157,12 @@ const WeatherWidget = () => {
           <p>Облачность: {clouds}</p>
           <p>Видимость: {visibility}</p>
         </div>
+        <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
+          <p>Восход: {sunrise}</p>
+          <p>Закат: {sunset}</p>
+        </div>
       </div>
-      {/* <p>Восход: {sunrise}</p>
-        <p>Закат: {sunset}</p>
-        <p>{dt}</p> */}
+      <p className="mt-2">Обновлено: {dt}</p>
     </div>
   );
 };
