@@ -78,6 +78,11 @@ const WeatherWidget = () => {
     return resultPressure;
   }
 
+  function toKm(b) {
+    const resultDist = b / 1000 + " км";
+    return resultDist;
+  }
+
   function handleWeather() {
     // https://api.openweathermap.org/data/2.5/weather?q=London&appid={API key}
     fetch(
@@ -94,8 +99,8 @@ const WeatherWidget = () => {
         setPressure(toMmHg(json.main.pressure));
         setWindSpeed(json.wind.speed + " м/с");
         setWindDeg(json.wind.deg);
-        setClouds(json.clouds.all);
-        setVisibility(json.visibility);
+        setClouds(json.clouds.all + " %");
+        setVisibility(toKm(json.visibility));
         setSunrise(json.sys.sunrise);
         setSunset(json.sys.sunset);
         setDt(json.dt);
@@ -119,9 +124,9 @@ const WeatherWidget = () => {
           type="text"
         />
         <button
-          className="w-full rounded-full py-2 text-white font-medium 
+          className="w-full rounded-full py-2 text-white font-bold 
 bg-white/20 backdrop-blur-md border border-white/30 
-hover:bg-white/30 transition"
+hover:bg-white/30 transition mt-2"
           onClick={handleWeather}
         >
           Показать погоду
@@ -162,7 +167,7 @@ hover:bg-white/30 transition"
           <p>Закат: {sunset}</p>
         </div>
       </div>
-      <p className="mt-2">Обновлено: {dt}</p>
+      <p className="mt-3 font-extralight">Обновлено {dt} мин назад</p>
     </div>
   );
 };
