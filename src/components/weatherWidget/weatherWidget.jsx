@@ -75,7 +75,9 @@ const WeatherWidget = () => {
       });
       if (res.status !== 200) {
         alert("Ошибка");
+        setFirstLoad(false);
       }
+
       console.log(data);
       setLoading(false);
     });
