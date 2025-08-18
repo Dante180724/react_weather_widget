@@ -2,6 +2,7 @@ import React from "react";
 import { useState } from "react";
 import { weatherStyles } from "./weatherStyles";
 import { API_KEY } from "../../constans/API_KEY";
+import LoadingRing from "../loadingRing/loadingRing";
 
 function toCelsius(n) {
   const result = Math.round(Number(n) - 273.15) + " °C";
@@ -155,7 +156,14 @@ hover:bg-white/30 transition mt-2"
         </div>
       )}
       {/*TODO поменять на компонент загрузки*/}
-      {loading && <p>Загрузка...</p>}
+      {loading && (
+        <LoadingRing
+          size={50}
+          thickness={6}
+          colorClass="text-blue-500"
+          label="Загрузка..."
+        />
+      )}
     </div>
   );
 };
