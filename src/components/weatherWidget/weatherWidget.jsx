@@ -156,10 +156,14 @@ hover:bg-white/30 transition mt-2"
               <p>Влажность: {weatherData.humidity}</p>
               <p>Давление: {weatherData.pressure}</p>
             </div>
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 ">
-              <p>Скорость ветра: {weatherData.windSpeed}</p>
-              <p>Направление ветра: {weatherData.windDir}</p>
-              <Compass deg={weatherData.windDeg} />
+            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 grid grid-cols-2">
+              <div>
+                <p>Скорость ветра: {weatherData.windSpeed}</p>
+                <p>Направление ветра: {weatherData.windDir}</p>
+              </div>
+              <div className="ml-8">
+                <Compass deg={weatherData.windDeg} />
+              </div>
             </div>
             <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
               <p>Облачность: {weatherData.clouds}</p>
