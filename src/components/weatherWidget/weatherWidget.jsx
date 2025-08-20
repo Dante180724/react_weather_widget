@@ -4,6 +4,7 @@ import { weatherStyles } from "./weatherStyles";
 import { API_KEY } from "../../constans/API_KEY";
 import LoadingRing from "../LoadingRing/LoadingRing.jsx";
 import ErrorModal from "../ErrorModal/ErrorModal.jsx";
+import Compass from "../Compass/Compass.jsx";
 
 function toCelsius(n) {
   const result = Math.round(Number(n) - 273.15) + " °C";
@@ -20,9 +21,21 @@ function toKm(b) {
   return resultDist;
 }
 
-function formatTime(unix) {
-  const date = new Date(unix * 1000); // умножаем на 1000, т.к. timestamp в секундах
-  return date.toLocaleTimeString("ru-RU", { hour12: false });
+function formatTime(unix, timezone, withSeconds = true) {
+  // unix и timezone приходят в секундах
+  const date = new Date((unix + timezone) * 1000);
+
+  const hours = String(date.getUTCHours()).padStart(2, "0");
+  const minutes = String(date.getUTCMinutes()).padStart(2, "0");
+  const seconds = String(date.getUTCSeconds()).padStart(2, "0");
+
+  return withSeconds ? `${hours}:${minutes}:${seconds}` : `${hours}:${minutes}`;
+}
+
+function degToCompass(deg) {
+  const directions = ["С", "СВ", "В", "ЮВ", "Ю", "ЮЗ", "З", "СЗ"];
+  const index = Math.round(deg / 45) % 8;
+  return directions[index];
 }
 
 const WeatherWidget = () => {
@@ -42,6 +55,7 @@ const WeatherWidget = () => {
     pressure: "",
     windSpeed: "",
     windDeg: "",
+    windDir: "",
     clouds: "",
     visibility: "",
     sunrise: "",
@@ -68,11 +82,12 @@ const WeatherWidget = () => {
           pressure: toMmHg(json.main.pressure),
           windSpeed: json.wind.speed + " м/с",
           windDeg: json.wind.deg,
+          windDir: degToCompass(json.wind.deg),
           clouds: json.clouds.all + " %",
           visibility: toKm(json.visibility),
-          sunrise: formatTime(json.sys.sunrise),
-          sunset: formatTime(json.sys.sunset),
-          dt: formatTime(json.dt),
+          sunrise: formatTime(json.sys.sunrise, json.timezone, false), // "чч:мм"
+          sunset: formatTime(json.sys.sunset, json.timezone, false),
+          dt: formatTime(json.dt, json.timezone, false), // "чч:мм:сс"
         });
       });
       if (res.status !== 200) {
@@ -92,7 +107,7 @@ const WeatherWidget = () => {
     >
       <div className="flex flex-col">
         <input
-          className="w-full rounded-full py-2 text-gray-600 font-bold  pl-6
+          className="w-full rounded-full py-2 text-gray-800 font-extrabold  pl-6
 bg-white/20 backdrop-blur-md border border-white/30 
 hover:bg-white/30 transition mt-2"
           value={city}
@@ -141,25 +156,25 @@ hover:bg-white/30 transition mt-2"
               <p>Влажность: {weatherData.humidity}</p>
               <p>Давление: {weatherData.pressure}</p>
             </div>
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
+            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 ">
               <p>Скорость ветра: {weatherData.windSpeed}</p>
-              <p>Направление ветра: {weatherData.windDeg}</p>
+              <p>Направление ветра: {weatherData.windDir}</p>
+              <Compass deg={weatherData.windDeg} />
             </div>
             <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
               <p>Облачность: {weatherData.clouds}</p>
               <p>Видимость: {weatherData.visibility}</p>
             </div>
             <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
-              <p>Восход: {weatherData.sunrise}</p>
-              <p>Закат: {weatherData.sunset}</p>
+              <p>🌅Восход: {weatherData.sunrise}</p>
+              <p>🌇Закат: {weatherData.sunset}</p>
             </div>
           </div>
-          <p className="mt-3 font-extralight">
-            Обновлено {weatherData.dt} мин назад
+          <p className="mt-3 text-gray-500 font-extralight">
+            Обновлено в {weatherData.dt}
           </p>
         </div>
       )}
-      {/*TODO поменять на компонент загрузки*/}
       {loading && (
         <LoadingRing
           size={50}
