@@ -144,7 +144,7 @@ hover:bg-white/30 transition mt-2"
               <img
                 src={`https://openweathermap.org/img/wn/${weatherData.weatherIcon}@2x.png`}
                 alt={weatherData.weatherDescription}
-                className="w-20 h-20 mt-7 ml-4"
+                className="w-20 h-20 mt-5 ml-4"
               />
               <p className="capitalize ml-4">
                 {weatherData.weatherDescription}
