@@ -34,7 +34,7 @@ const Compass = ({ deg = 0 }) => {
 
       {/* Стрелка */}
       <div
-        className="absolute flex flex-col items-center w-1 h-9 transition-transform duration-700 ease-out"
+        className="absolute flex flex-col items-center w-0 h-9 transition-transform duration-700 ease-out"
         style={{
           transform: `rotate(${deg}deg)`,
           transformOrigin: "center center",
@@ -53,7 +53,7 @@ const Compass = ({ deg = 0 }) => {
         {/* Красная часть */}
         <div className="flex-1 bg-red-500 w-1"></div>
         {/* Серая часть */}
-        <div className="flex-1 bg-gray-400 w-1"></div>
+        <div className="flex-1 bg-white w-1"></div>
       </div>
 
       {/* Центральная точка */}

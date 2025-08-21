@@ -101,7 +101,7 @@ const WeatherWidget = () => {
   }
   return (
     <div
-      className={`mx-auto p-6 rounded-2xl shadow-lg ${
+      className={`mx-auto max-w-170 p-6 rounded-2xl shadow-lg ${
         weatherStyles[weatherData.weatherIcon] || "bg-gray-200"
       }`}
     >
@@ -156,12 +156,12 @@ hover:bg-white/30 transition mt-2"
               <p>Влажность: {weatherData.humidity}</p>
               <p>Давление: {weatherData.pressure}</p>
             </div>
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 grid grid-cols-2">
-              <div>
-                <p>Скорость ветра: {weatherData.windSpeed}</p>
+            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex flex-row justify-around">
+              <div className="flex justify-center items-center flex-col">
+                <p className="ml-2">Скорость ветра: {weatherData.windSpeed}</p>
                 <p>Направление ветра: {weatherData.windDir}</p>
               </div>
-              <div className="ml-8">
+              <div className="ml-6 flex justify-center items-center">
                 <Compass deg={weatherData.windDeg} />
               </div>
             </div>
