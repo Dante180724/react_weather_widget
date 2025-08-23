@@ -153,15 +153,19 @@ hover:bg-white/30 transition mt-2"
           </div>
           <div className="grid grid-cols-2 gap-4 mt-6">
             <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex justify-center items-center flex-col">
-              <p className="mb-1">Влажность: {weatherData.humidity}</p>
-              <p className="mt-1">Давление: {weatherData.pressure}</p>
+              <p className="mb-1 font-medium">
+                Влажность: {weatherData.humidity}
+              </p>
+              <p className="mt-1 font-medium">
+                Давление: {weatherData.pressure}
+              </p>
             </div>
             <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex flex-row justify-around">
               <div className="flex justify-center items-center flex-col">
-                <p className="ml-1.5 mb-1">
+                <p className="ml-1.5 mb-1 font-medium">
                   Скорость ветра: {weatherData.windSpeed}
                 </p>
-                <p className="ml-1 mt-1">
+                <p className="ml-1 mt-1 font-medium">
                   Направление ветра: {weatherData.windDir}
                 </p>
               </div>
@@ -170,15 +174,21 @@ hover:bg-white/30 transition mt-2"
               </div>
             </div>
             <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
-              <p className="mb-1">Облачность: {weatherData.clouds}</p>
-              <p className="mt-1">Видимость: {weatherData.visibility}</p>
+              <p className="mb-1 font-medium">
+                Облачность: {weatherData.clouds}
+              </p>
+              <p className="mt-1 font-medium">
+                Видимость: {weatherData.visibility}
+              </p>
             </div>
             <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
-              <p className="mb-1">🌅Восход: {weatherData.sunrise}</p>
-              <p className="mt-1">🌇Закат: {weatherData.sunset}</p>
+              <p className="mb-1 font-medium">
+                🌅Восход: {weatherData.sunrise}
+              </p>
+              <p className="mt-1 font-medium">🌇Закат: {weatherData.sunset}</p>
             </div>
           </div>
-          <p className="mt-4 text-gray-500 font-extralight">
+          <p className="mt-4 text-gray-500 font-light">
             Обновлено в {weatherData.dt}
           </p>
         </div>
