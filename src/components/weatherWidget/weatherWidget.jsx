@@ -8,6 +8,15 @@ import Compass from "../Compass/Compass.jsx";
 import { toCelsius, toMmHg, toKm } from "../../utils/formatValues";
 import degToCompass from "../../utils/compass";
 import formatTime from "../../utils/time";
+import WeatherDaysSection from "../WeatherDaysSection/WeatherDaysSection.jsx";
+
+const items = [
+  { icon: "04d", date: "04.05.2004", temp: "15" },
+  { icon: "04d", date: "04.05.2004", temp: "15" },
+  { icon: "04d", date: "04.05.2004", temp: "15" },
+  { icon: "04d", date: "04.05.2004", temp: "15" },
+  { icon: "04d", date: "04.05.2004", temp: "15" },
+];
 
 const WeatherWidget = () => {
   const [city, setCity] = useState("");
@@ -59,6 +68,7 @@ const WeatherWidget = () => {
           sunset: formatTime(json.sys.sunset, json.timezone, false),
           dt: formatTime(json.dt, json.timezone, false), // "чч:мм:сс"
         });
+        handleWeatherDays(json.coord.lat, json.coord.lon);
       });
       if (res.status !== 200) {
         setShowError(true);
@@ -69,119 +79,133 @@ const WeatherWidget = () => {
       setLoading(false);
     });
   }
+  function handleWeatherDays(lat, lon) {
+    fetch(
+      `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}`
+    ).then((res) => {
+      const data = res.json().then((json) => {
+        console.log("Погода на 5 дней: ", json);
+      });
+    });
+  }
   return (
-    <div
-      className={`mx-auto w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl p-4 sm:p-6 rounded-2xl shadow-lg ${
-        weatherStyles[weatherData.weatherIcon] || "bg-gray-200"
-      }`}
-    >
-      <div className="flex flex-col lg:flex-row justify-center items-center gap-2">
-        <input
-          className="w-full rounded-full py-2 text-gray-800 font-extrabold  pl-6
+    <div className="flex flex-col items-center">
+      <div
+        className={`mx-auto w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl p-4 sm:p-6 rounded-2xl shadow-lg ${
+          weatherStyles[weatherData.weatherIcon] || "bg-gray-200"
+        }`}
+      >
+        <div className="flex flex-col lg:flex-row justify-center items-center gap-2">
+          <input
+            className="w-full rounded-full py-2 text-gray-800 font-extrabold  pl-6
 bg-white/20 backdrop-blur-md border border-white/30 
 hover:bg-white/30 transition mt-2"
-          value={city}
-          onChange={(e) => setCity(e.target.value)}
-          type="text"
-          placeholder="Введите город..."
-        />
-        <button
-          className="w-full rounded-full py-2 text-gray-700 font-bold 
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            type="text"
+            placeholder="Введите город..."
+          />
+          <button
+            className="w-full rounded-full py-2 text-gray-700 font-bold 
 bg-white/20 backdrop-blur-md border border-white/30 
 hover:bg-white/30 transition mt-2"
-          onClick={handleWeather}
-        >
-          Показать погоду
-        </button>
-      </div>
-      {!loading && firstLoad && (
-        <div>
-          <div className="flex justify-center items-center">
-            <div>
-              <h2 className="text-2xl font-bold">
-                {weatherData.resCity}, {weatherData.county}
-              </h2>
-
-              <p className="text-4xl sm:text-5xl md:text-6xl font-semibold">
-                {weatherData.temperature}
-              </p>
-              <p className="mt-2 text-gray-960">
-                Ощущается как: {weatherData.feelsLike}
-              </p>
-            </div>
-            <div className="flex flex-col items-center">
-              <img
-                src={`https://openweathermap.org/img/wn/${weatherData.weatherIcon}@2x.png`}
-                alt={weatherData.weatherDescription}
-                className="w-20 h-20 mt-5 ml-4"
-              />
-              <p className="capitalize ml-4">
-                {weatherData.weatherDescription}
-              </p>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex justify-center items-center flex-col">
-              <p className="mb-1 font-medium">
-                Влажность: {weatherData.humidity}
-              </p>
-              <p className="mt-1 font-medium">
-                Давление: {weatherData.pressure}
-              </p>
-            </div>
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex flex-row justify-around overflow-hidden">
-              <div className="flex justify-center items-start flex-col w-1/2 overflow-hidden">
-                <p className="mb-1 font-medium  whitespace-nowrap sm: text-xs ">
-                  Скорость ветра:
-                </p>
-                <p className="ml-4 text-lg  text-orange-500">
-                  {weatherData.windSpeed}
-                </p>
-                <p className="mt-1 text-xl whitespace-nowrap sm: text-xs  ">
-                  Направление ветра:
-                </p>
-                <p className="ml-8 text-lg text-orange-500  ">
-                  {weatherData.windDir}
-                </p>
-              </div>
-              <div className="ml-1 flex justify-center items-center  ">
-                <Compass deg={weatherData.windDeg} />
-              </div>
-            </div>
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
-              <p className="mb-1 font-medium">
-                Облачность: {weatherData.clouds}
-              </p>
-              <p className="mt-1 font-medium">
-                Видимость: {weatherData.visibility}
-              </p>
-            </div>
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
-              <p className="mb-1 font-medium">
-                🌅Восход: {weatherData.sunrise}
-              </p>
-              <p className="mt-1 font-medium">🌇Закат: {weatherData.sunset}</p>
-            </div>
-          </div>
-          <p className="mt-4 text-gray-600 font-extralight">
-            Обновлено в {weatherData.dt}
-          </p>
+            onClick={handleWeather}
+          >
+            Показать погоду
+          </button>
         </div>
-      )}
-      {loading && (
-        <LoadingRing
-          size={50}
-          thickness={6}
-          colorClass="text-blue-500"
-          label="Загрузка..."
-        />
-      )}
-      {showError && (
-        <ErrorModal
-          message="Что-то пошло не так при загрузке данных!"
-          onClose={() => setShowError(false)}
-        />
-      )}
+        {!loading && firstLoad && (
+          <div>
+            <div className="flex justify-center items-center">
+              <div>
+                <h2 className="text-2xl font-bold">
+                  {weatherData.resCity}, {weatherData.county}
+                </h2>
+
+                <p className="text-4xl sm:text-5xl md:text-6xl font-semibold">
+                  {weatherData.temperature}
+                </p>
+                <p className="mt-2 text-gray-960">
+                  Ощущается как: {weatherData.feelsLike}
+                </p>
+              </div>
+              <div className="flex flex-col items-center">
+                <img
+                  src={`https://openweathermap.org/img/wn/${weatherData.weatherIcon}@2x.png`}
+                  alt={weatherData.weatherDescription}
+                  className="w-20 h-20 mt-5 ml-4"
+                />
+                <p className="capitalize ml-4">
+                  {weatherData.weatherDescription}
+                </p>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+              <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex justify-center items-center flex-col">
+                <p className="mb-1 font-medium">
+                  Влажность: {weatherData.humidity}
+                </p>
+                <p className="mt-1 font-medium">
+                  Давление: {weatherData.pressure}
+                </p>
+              </div>
+              <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex flex-row justify-around overflow-hidden">
+                <div className="flex justify-center items-start flex-col w-1/2 overflow-hidden">
+                  <p className="mb-1 font-medium  whitespace-nowrap sm: text-xs ">
+                    Скорость ветра:
+                  </p>
+                  <p className="ml-4 text-lg  text-orange-500">
+                    {weatherData.windSpeed}
+                  </p>
+                  <p className="mt-1 text-xl whitespace-nowrap sm: text-xs  ">
+                    Направление ветра:
+                  </p>
+                  <p className="ml-8 text-lg text-orange-500  ">
+                    {weatherData.windDir}
+                  </p>
+                </div>
+                <div className="ml-1 flex justify-center items-center  ">
+                  <Compass deg={weatherData.windDeg} />
+                </div>
+              </div>
+              <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
+                <p className="mb-1 font-medium">
+                  Облачность: {weatherData.clouds}
+                </p>
+                <p className="mt-1 font-medium">
+                  Видимость: {weatherData.visibility}
+                </p>
+              </div>
+              <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
+                <p className="mb-1 font-medium">
+                  🌅Восход: {weatherData.sunrise}
+                </p>
+                <p className="mt-1 font-medium">
+                  🌇Закат: {weatherData.sunset}
+                </p>
+              </div>
+            </div>
+            <p className="mt-4 text-gray-600 font-extralight">
+              Обновлено в {weatherData.dt}
+            </p>
+          </div>
+        )}
+        {loading && (
+          <LoadingRing
+            size={50}
+            thickness={6}
+            colorClass="text-blue-500"
+            label="Загрузка..."
+          />
+        )}
+        {showError && (
+          <ErrorModal
+            message="Что-то пошло не так при загрузке данных!"
+            onClose={() => setShowError(false)}
+          />
+        )}
+      </div>
+      <WeatherDaysSection items={[...items]} />
     </div>
   );
 };
