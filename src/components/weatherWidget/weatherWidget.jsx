@@ -64,7 +64,6 @@ const WeatherWidget = () => {
   });
 
   function handleWeather() {
-    // https://api.openweathermap.org/data/2.5/weather?q=London&appid={API key}
     setLoading(true);
     setFirstLoad(true);
     fetch(
@@ -105,7 +104,7 @@ const WeatherWidget = () => {
         weatherStyles[weatherData.weatherIcon] || "bg-gray-200"
       }`}
     >
-      <div className="flex flex-col sm:flex-row justify-center items-center">
+      <div className="flex flex-col lg:flex-row justify-center items-center">
         <input
           className="w-full rounded-full py-2 text-gray-800 font-extrabold  pl-6
 bg-white/20 backdrop-blur-md border border-white/30 
@@ -133,7 +132,6 @@ hover:bg-white/30 transition mt-2"
               </h2>
 
               <p className="text-4xl sm:text-5xl md:text-6xl font-semibold">
-                {" "}
                 {weatherData.temperature}
               </p>
               <p className="mt-2 text-gray-960">
@@ -160,16 +158,22 @@ hover:bg-white/30 transition mt-2"
                 Давление: {weatherData.pressure}
               </p>
             </div>
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex flex-row justify-around">
-              <div className="flex justify-center items-center flex-col">
-                <p className="ml-1.5 mb-1 font-medium">
-                  Скорость ветра: {weatherData.windSpeed}
+            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex flex-row justify-around overflow-hidden">
+              <div className="flex justify-center items-start flex-col w-1/2 overflow-hidden">
+                <p className="mb-1 font-medium  whitespace-nowrap sm: text-xs ">
+                  Скорость ветра:
                 </p>
-                <p className="ml-1 mt-1 font-medium">
-                  Направление ветра: {weatherData.windDir}
+                <p className="ml-4 text-lg  text-orange-500">
+                  {weatherData.windSpeed}
+                </p>
+                <p className="mt-1 text-xl whitespace-nowrap sm: text-xs  ">
+                  Направление ветра:
+                </p>
+                <p className="ml-8 text-lg text-orange-500  ">
+                  {weatherData.windDir}
                 </p>
               </div>
-              <div className="ml-6 flex justify-center items-center">
+              <div className="ml-1 flex justify-center items-center  ">
                 <Compass deg={weatherData.windDeg} />
               </div>
             </div>
