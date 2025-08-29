@@ -1,7 +1,7 @@
 import React from "react";
 import WeatherDaysCard from "./WeatherDaysCard/WeatherDaysCard.jsx";
 
-const WeatherDaysSection = (items) => {
+const WeatherDaysSection = ({ items }) => {
   return (
     <div className="border">
       {items.map((item) => {

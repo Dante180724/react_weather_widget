@@ -6,7 +6,7 @@ import LoadingRing from "../LoadingRing/LoadingRing.jsx";
 import ErrorModal from "../ErrorModal/ErrorModal.jsx";
 import Compass from "../Compass/Compass.jsx";
 import { toCelsius, toMmHg, toKm } from "../../utils/formatValues";
-import degToCompass from "../../utils/compass";
+import degToCompass from "../../utils/compassFunction.js";
 import formatTime from "../../utils/time";
 import WeatherDaysSection from "../WeatherDaysSection/WeatherDaysSection.jsx";
 
