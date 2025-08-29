@@ -5,38 +5,9 @@ import { API_KEY } from "../../constans/API_KEY";
 import LoadingRing from "../LoadingRing/LoadingRing.jsx";
 import ErrorModal from "../ErrorModal/ErrorModal.jsx";
 import Compass from "../Compass/Compass.jsx";
-
-function toCelsius(n) {
-  const result = Math.round(Number(n) - 273.15) + " °C";
-  return result;
-}
-
-function toMmHg(a) {
-  const resultPressure = Math.round(a * 0.750062) + " мм.рт.ст";
-  return resultPressure;
-}
-
-function toKm(b) {
-  const resultDist = b / 1000 + " км";
-  return resultDist;
-}
-
-function formatTime(unix, timezone, withSeconds = true) {
-  // unix и timezone приходят в секундах
-  const date = new Date((unix + timezone) * 1000);
-
-  const hours = String(date.getUTCHours()).padStart(2, "0");
-  const minutes = String(date.getUTCMinutes()).padStart(2, "0");
-  const seconds = String(date.getUTCSeconds()).padStart(2, "0");
-
-  return withSeconds ? `${hours}:${minutes}:${seconds}` : `${hours}:${minutes}`;
-}
-
-function degToCompass(deg) {
-  const directions = ["С", "СВ", "В", "ЮВ", "Ю", "ЮЗ", "З", "СЗ"];
-  const index = Math.round(deg / 45) % 8;
-  return directions[index];
-}
+import { toCelsius, toMmHg, toKm } from "../../utils/formatValues";
+import degToCompass from "../../utils/compass";
+import formatTime from "../../utils/time";
 
 const WeatherWidget = () => {
   const [city, setCity] = useState("");
@@ -104,7 +75,7 @@ const WeatherWidget = () => {
         weatherStyles[weatherData.weatherIcon] || "bg-gray-200"
       }`}
     >
-      <div className="flex flex-col lg:flex-row justify-center items-center">
+      <div className="flex flex-col lg:flex-row justify-center items-center gap-2">
         <input
           className="w-full rounded-full py-2 text-gray-800 font-extrabold  pl-6
 bg-white/20 backdrop-blur-md border border-white/30 
