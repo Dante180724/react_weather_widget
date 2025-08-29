@@ -101,11 +101,11 @@ const WeatherWidget = () => {
   }
   return (
     <div
-      className={`mx-auto max-w-170 p-6 rounded-2xl shadow-lg ${
+      className={`mx-auto w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl p-4 sm:p-6 rounded-2xl shadow-lg ${
         weatherStyles[weatherData.weatherIcon] || "bg-gray-200"
       }`}
     >
-      <div className="flex flex-col">
+      <div className="flex flex-col sm:flex-row justify-center items-center">
         <input
           className="w-full rounded-full py-2 text-gray-800 font-extrabold  pl-6
 bg-white/20 backdrop-blur-md border border-white/30 
@@ -132,7 +132,7 @@ hover:bg-white/30 transition mt-2"
                 {weatherData.resCity}, {weatherData.county}
               </h2>
 
-              <p className="text-6xl font-semibold">
+              <p className="text-4xl sm:text-5xl md:text-6xl font-semibold">
                 {" "}
                 {weatherData.temperature}
               </p>
@@ -151,7 +151,7 @@ hover:bg-white/30 transition mt-2"
               </p>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4 mt-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex justify-center items-center flex-col">
               <p className="mb-1 font-medium">
                 Влажность: {weatherData.humidity}
@@ -188,7 +188,7 @@ hover:bg-white/30 transition mt-2"
               <p className="mt-1 font-medium">🌇Закат: {weatherData.sunset}</p>
             </div>
           </div>
-          <p className="mt-4 text-gray-500 font-light">
+          <p className="mt-4 text-gray-600 font-extralight">
             Обновлено в {weatherData.dt}
           </p>
         </div>

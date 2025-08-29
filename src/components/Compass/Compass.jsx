@@ -5,7 +5,7 @@ const Compass = ({ deg = 0 }) => {
   const ticks = Array.from({ length: 8 }, (_, i) => i * 45);
 
   return (
-    <div className="relative w-20 h-20 rounded-full border-2 border-white/40 flex items-center justify-center bg-white/10 shadow-inner">
+    <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-white/40 flex items-center justify-center bg-white/10 shadow-inner">
       {/* Подписи сторон света */}
       <span className="absolute top-1/2 left-1 -translate-y-1/2 text-[10px] font-bold">
         З
