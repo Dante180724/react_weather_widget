@@ -98,17 +98,19 @@ const WeatherWidget = () => {
         <div className="flex flex-col lg:flex-row justify-center items-center gap-2">
           <input
             className="w-full rounded-full py-2 text-gray-800 font-extrabold  pl-6
-bg-white/20 backdrop-blur-md border border-white/30 
-hover:bg-white/30 transition mt-2"
+bg-white/60 backdrop-blur-md border border-white/70 
+hover:bg-white/70 transition mt-2"
             value={city}
             onChange={(e) => setCity(e.target.value)}
             type="text"
             placeholder="Введите город..."
           />
           <button
-            className="w-full rounded-full py-2 text-gray-700 font-bold 
-bg-white/20 backdrop-blur-md border border-white/30 
-hover:bg-white/30 transition mt-2"
+            className="w-full rounded-full py-2 font-bold 
+  bg-white/60 backdrop-blur-md border border-white/70 
+  hover:bg-white/70 transition mt-2
+  text-gray-800 hover:text-gray-900
+  shadow-lg hover:shadow-xl transition-all duration-200"
             onClick={handleWeather}
           >
             Показать погоду
@@ -185,7 +187,16 @@ hover:bg-white/30 transition mt-2"
                 </p>
               </div>
             </div>
-            <p className="mt-4 text-gray-600 font-extralight">
+            <p
+              className={`mt-6 px-4 py-2 rounded-full backdrop-blur-sm inline-block font-medium text-sm border
+  ${
+    ["01n", "02n", "03n", "04n", "09n", "10n", "11n", "13n", "50n"].includes(
+      weatherData.weatherIcon
+    )
+      ? "bg-white/15 text-white/90 border-white/20" // Для ночных фонов
+      : "bg-black/5 text-gray-800 border-black/20" // Для дневных фонов
+  }`}
+            >
               Обновлено в {weatherData.dt}
             </p>
           </div>
