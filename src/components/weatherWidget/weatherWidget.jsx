@@ -205,7 +205,7 @@ hover:bg-white/30 transition mt-2"
           />
         )}
       </div>
-      <WeatherDaysSection items={[...items]} />
+      <WeatherDaysSection items={items} />
     </div>
   );
 };
