@@ -119,7 +119,7 @@ hover:bg-white/70 transition mt-2"
       {!loading && firstLoad && (
         <div>
           <div className="flex justify-center items-center">
-            <div>
+            <div className="mt-5">
               <h2 className="text-2xl font-bold">
                 {weatherData.resCity}, {weatherData.county}
               </h2>
@@ -131,13 +131,13 @@ hover:bg-white/70 transition mt-2"
                 Ощущается как: {weatherData.feelsLike}
               </p>
             </div>
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center justify-center">
               <img
                 src={`https://openweathermap.org/img/wn/${weatherData.weatherIcon}@2x.png`}
                 alt={weatherData.weatherDescription}
-                className="w-16 h-16 mt-5 ml-4 sm:w-20 sm:h-20 "
+                className="w-20 h-20 mt-[20px] ml-4 sm:mt-10 md:mt-12"
               />
-              <p className="capitalize ml-4">
+              <p className="capitalize ml-4 sm:mb-3 md:mb-2">
                 {weatherData.weatherDescription}
               </p>
             </div>
