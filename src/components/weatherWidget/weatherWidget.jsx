@@ -1,5 +1,6 @@
 import React from "react";
 import { useState } from "react";
+import { Sunrise, Sunset } from "lucide-react";
 import { weatherStyles } from "./weatherStyles";
 import { API_KEY } from "../../constans/API_KEY";
 import LoadingRing from "../LoadingRing/LoadingRing.jsx";
@@ -156,15 +157,11 @@ hover:bg-white/70 transition mt-2"
                   <p className="mb-1 font-medium  whitespace-nowrap sm: text-xs ">
                     Скорость ветра:
                   </p>
-                  <p className="ml-4 text-lg  text-orange-500">
-                    {weatherData.windSpeed}
-                  </p>
+                  <p className="ml-4 text-lg">{weatherData.windSpeed}</p>
                   <p className="mt-1 text-xl whitespace-nowrap sm: text-xs  ">
                     Направление ветра:
                   </p>
-                  <p className="ml-8 text-lg text-orange-500  ">
-                    {weatherData.windDir}
-                  </p>
+                  <p className="ml-8 text-lg">{weatherData.windDir}</p>
                 </div>
                 <div className="ml-1 flex justify-center items-center  ">
                   <Compass deg={weatherData.windDeg} />
@@ -178,12 +175,14 @@ hover:bg-white/70 transition mt-2"
                   Видимость: {weatherData.visibility}
                 </p>
               </div>
-              <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
-                <p className="mb-1 font-medium">
-                  🌅Восход: {weatherData.sunrise}
+              <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex items-center flex-col">
+                <p className="mb-1 ml-1 font-medium flex items-center">
+                  <Sunrise className="w-5 h-5 mr-2 text-black/70 dark:text-white/70" />
+                  Восход: {weatherData.sunrise}
                 </p>
-                <p className="mt-1 font-medium">
-                  🌇Закат: {weatherData.sunset}
+                <p className="mt-1 mr-2 font-medium flex items-center">
+                  <Sunset className="w-5 h-5 mr-2 text-black/70 dark:text-white/70" />
+                  Закат: {weatherData.sunset}
                 </p>
               </div>
             </div>
