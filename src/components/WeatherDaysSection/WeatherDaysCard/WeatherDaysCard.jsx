@@ -7,15 +7,16 @@ const WeatherDaysCard = ({ key, icon, date, temp }) => {
   return (
     <div
       key={key}
-      className={`w-30 h-40 rounded-2xl  ${weatherStyles[icon]} || bg-gray-200`}
+      className="min-w-[80px] bg-white/20 backdrop-blur-md rounded-2xl p-3 
+                   border border-red/30 flex flex-col items-center"
     >
-      <p>Дата: {date}</p>
+      <p className="text-sm font-medium mb-2">{date}</p>
       <img
         src={`https://openweathermap.org/img/wn/${icon}@2x.png`}
         alt={icon}
-        className="w-20 h-20 mt-5 ml-4"
+        className="w-12 h-12"
       />
-      <p>{temp}</p>
+      <p className="text-lg font-bold mt-2">{temp}°C</p>
     </div>
   );
 };
