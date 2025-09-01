@@ -1,6 +1,6 @@
 import React from "react";
 import WeatherDaysCard from "./WeatherDaysCard/WeatherDaysCard.jsx";
-import { weatherStyles } from "../weatherWidget/weatherStyles.js";
+
 
 const WeatherDaysSection = ({ items }) => {
   return (

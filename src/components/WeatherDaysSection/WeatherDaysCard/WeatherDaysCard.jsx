@@ -7,7 +7,7 @@ const WeatherDaysCard = ({ key, icon, date, temp }) => {
   return (
     <div
       key={key}
-      className="min-w-[80px] bg-white/20 backdrop-blur-md rounded-2xl p-3 
+      className="min-w-[180px] bg-white/20 backdrop-blur-md rounded-2xl p-3 
                    border border-red/30 flex flex-col items-center"
     >
       <p className="text-sm font-medium mb-2">{date}</p>
@@ -16,7 +16,7 @@ const WeatherDaysCard = ({ key, icon, date, temp }) => {
         alt={icon}
         className="w-12 h-12"
       />
-      <p className="text-lg font-bold mt-2">{temp}°C</p>
+      <p className="text-lg font-bold mt-2">{temp}</p>
     </div>
   );
 };

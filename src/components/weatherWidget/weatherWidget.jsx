@@ -11,20 +11,8 @@ import degToCompass from "../../utils/compassFunction.js";
 import formatTime from "../../utils/time";
 import WeatherDaysSection from "../WeatherDaysSection/WeatherDaysSection.jsx";
 
-const items = [
-  { icon: "04d", date: "04.05.2004", temp: "15" },
-  { icon: "04d", date: "04.05.2004", temp: "15" },
-  { icon: "04d", date: "04.05.2004", temp: "15" },
-  { icon: "04d", date: "04.05.2004", temp: "15" },
-  { icon: "04d", date: "04.05.2004", temp: "15" },
-  { icon: "04d", date: "04.05.2004", temp: "15" },
-  { icon: "04d", date: "04.05.2004", temp: "15" },
-  { icon: "04d", date: "04.05.2004", temp: "15" },
-  { icon: "04d", date: "04.05.2004", temp: "15" },
-  { icon: "04d", date: "04.05.2004", temp: "15" },
-];
-
 const WeatherWidget = () => {
+  const [weatherDays, setWeatherDays] = useState([]);
   const [city, setCity] = useState("");
   const [loading, setLoading] = useState(false);
   const [firstLoad, setFirstLoad] = useState(false);
@@ -90,10 +78,21 @@ const WeatherWidget = () => {
       `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&lang=ru`
     ).then((res) => {
       const data = res.json().then((json) => {
-        console.log("Погода на 10 дней: ", json);
+        const itemList = json.list;
+        const items = [];
+       itemList.map((item) => {
+        items.push({
+           icon: item.weather[0].icon,
+          date: item.dt_txt,
+          temp: toCelsius(item.main.temp),
+         
+        });
       });
+      console.log("mapped items",items);
+      setWeatherDays(items);
     });
-  }
+  })}
+  
   return (
     <div
       className={`mx-auto w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl p-4 sm:p-6 rounded-2xl shadow-lg ${
@@ -191,7 +190,7 @@ hover:bg-white/70 transition mt-2"
               </p>
             </div>
           </div>
-          <WeatherDaysSection items={items} />
+          <WeatherDaysSection items={weatherDays} />
           <p
             className={`mt-6 px-4 py-2 rounded-full backdrop-blur-sm inline-block font-medium text-sm border
   ${
