@@ -17,6 +17,11 @@ const items = [
   { icon: "04d", date: "04.05.2004", temp: "15" },
   { icon: "04d", date: "04.05.2004", temp: "15" },
   { icon: "04d", date: "04.05.2004", temp: "15" },
+  { icon: "04d", date: "04.05.2004", temp: "15" },
+  { icon: "04d", date: "04.05.2004", temp: "15" },
+  { icon: "04d", date: "04.05.2004", temp: "15" },
+  { icon: "04d", date: "04.05.2004", temp: "15" },
+  { icon: "04d", date: "04.05.2004", temp: "15" },
 ];
 
 const WeatherWidget = () => {
@@ -85,7 +90,7 @@ const WeatherWidget = () => {
       `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&lang=ru`
     ).then((res) => {
       const data = res.json().then((json) => {
-        console.log("Погода на 5 дней: ", json);
+        console.log("Погода на 10 дней: ", json);
       });
     });
   }
@@ -158,7 +163,7 @@ hover:bg-white/70 transition mt-2"
                   Скорость ветра:
                 </p>
                 <p className="ml-4 text-lg">{weatherData.windSpeed}</p>
-                <p className="mt-1 text-xl whitespace-nowrap sm: text-xs  ">
+                <p className="mt-1 text-xl whitespace-nowrap sm:text-xs  ">
                   Направление ветра:
                 </p>
                 <p className="ml-8 text-lg">{weatherData.windDir}</p>
