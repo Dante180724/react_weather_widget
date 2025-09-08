@@ -79,20 +79,30 @@ const WeatherWidget = () => {
     ).then((res) => {
       const data = res.json().then((json) => {
         const itemList = json.list;
-        const items = [];
-       itemList.map((item) => {
-        items.push({
-           icon: item.weather[0].icon,
-          date: item.dt_txt,
-          temp: toCelsius(item.main.temp),
-         
+        const result = [];
+        let items = [];
+        let prev = json.list[0];
+        itemList.map((item) => {
+          if (item.dt_txt.split(" ")[0] === prev.dt_txt.split(" ")[0]) {
+            items.push({
+              icon: item.weather[0].icon,
+              date: item.dt_txt,
+              temp: toCelsius(item.main.temp),
+            });
+          } else {
+            result.push(items);
+            items = [];
+            if (itemList.indexOf(item) + 1 <= itemList.length) {
+              prev = itemList[itemList.indexOf(item) + 1];
+            }
+          }
         });
+        console.log("mapped items", result);
+        setWeatherDays(result);
       });
-      console.log("mapped items",items);
-      setWeatherDays(items);
     });
-  })}
-  
+  }
+
   return (
     <div
       className={`mx-auto w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl p-4 sm:p-6 rounded-2xl shadow-lg ${
