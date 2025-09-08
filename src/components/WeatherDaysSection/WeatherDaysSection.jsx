@@ -1,24 +1,66 @@
-import React from "react";
+import React, { useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import WeatherDaysCard from "./WeatherDaysCard/WeatherDaysCard.jsx";
 
 const WeatherDaysSection = ({ items }) => {
+  const scrollContainerRef = useRef(null);
+
+  const scrollLeft = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({
+        left: -200,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  const scrollRight = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({
+        left: 200,
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
-    <div className="mt-6 w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
+    <div className="mt-6 w-full bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 mt-2">
       <h3 className="text-xl font-bold text-center pt-4">Прогноз на 5 дней</h3>
-      <div className="w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl p-4 sm:p-6 rounded-2xl gap-2 overflow-x-auto overflow-y-hidden hide-scrollbar flex flex-col">
-        {items.map((row) => (
-          <div className="flex gap-2">
-            <p>День: </p>
-            {row.map((item, index) => (
-              <WeatherDaysCard
-                key={index}
-                icon={item.icon}
-                date={item.date}
-                temp={item.temp}
-              />
-            ))}
-          </div>
-        ))}
+      <div className="relative p-4 sm:p-6">
+        <button
+          onClick={scrollLeft}
+          className="absolute left-2 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 rounded-full p-2 backdrop-blur-sm border border-white/20 transition-all duration-200"
+          aria-label="Scroll left"
+        >
+          <ChevronLeft size={20} className="text-white" />
+        </button>
+
+        <div
+          ref={scrollContainerRef}
+          className="overflow-x-auto overflow-y-hidden hide-scrollbar flex flex-col gap-2 w-[calc(100%-40px)]"
+        >
+          {items.map((row, rowIndex) => (
+            <div key={rowIndex} className="flex gap-2 min-w-fit">
+              <p className="whitespace-nowrap self-center">День: </p>
+              {row.map((item, index) => (
+                <WeatherDaysCard
+                  key={index}
+                  icon={item.icon}
+                  date={item.date}
+                  temp={item.temp}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <button
+          onClick={scrollRight}
+          className="absolute right-2 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 rounded-full p-2 backdrop-blur-sm border border-white/20 transition-all duration-200"
+          aria-label="Scroll right"
+        >
+          <ChevronRight size={20} className="text-white" />
+        </button>
       </div>
       <p className="text-center text-sm text-gray-400 pb-4">
         Инструкция для пользователя

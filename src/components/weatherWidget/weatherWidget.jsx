@@ -105,26 +105,26 @@ const WeatherWidget = () => {
 
   return (
     <div
-      className={`mx-auto w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl p-4 sm:p-6 rounded-2xl shadow-lg ${
+      className={`w-full  max-w-sm sm:max-w-md md:max-w-xl lg:max-w-2xl xl:max-w-7xl p-10 sm:p-6 md:p-8 rounded-2xl shadow-lg transition-all duration-300 ${
         weatherStyles[weatherData.weatherIcon] || "bg-gray-200"
-      }`}
+      } p-[20px]`}
     >
-      <div className="flex flex-col lg:flex-row justify-center items-center gap-2">
+      <div className="flex flex-col lg:flex-row justify-center items-center gap-2 lg:gap-4">
         <input
-          className="w-full rounded-full py-2 text-gray-800 font-extrabold  pl-6
+          className="w-full lg:flex-1 rounded-full py-3 px-6 text-gray-800 font-extrabold text-base md:text-lg
 bg-white/60 backdrop-blur-md border border-white/70 
-hover:bg-white/70 transition mt-2"
+hover:bg-white/70 transition mt-2 focus:outline-none focus:ring-2 focus:ring-white/50"
           value={city}
           onChange={(e) => setCity(e.target.value)}
           type="text"
           placeholder="Введите город..."
         />
         <button
-          className="w-full rounded-full py-2 font-bold 
+          className="w-full lg:w-auto lg:px-8 rounded-full py-3 font-bold text-base md:text-lg
   bg-white/60 backdrop-blur-md border border-white/70 
   hover:bg-white/70 transition mt-2
   text-gray-800 hover:text-gray-900
-  shadow-lg hover:shadow-xl transition-all duration-200"
+  shadow-lg hover:shadow-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white/50"
           onClick={handleWeather}
         >
           Показать погоду
@@ -132,13 +132,13 @@ hover:bg-white/70 transition mt-2"
       </div>
       {!loading && firstLoad && (
         <div>
-          <div className="flex justify-center items-center">
+          <div className="flex justify-center items-center w-full">
             <div className="mt-5">
               <h2 className="text-2xl font-bold">
                 {weatherData.resCity}, {weatherData.county}
               </h2>
 
-              <p className="text-4xl sm:text-5xl md:text-6xl font-semibold">
+              <p className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold">
                 {weatherData.temperature}
               </p>
               <div className="flex flex-col sm:flex-row sm:items-center">
@@ -157,8 +157,8 @@ hover:bg-white/70 transition mt-2"
               </p>
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex justify-center items-center flex-col">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-2 gap-4 mt-6 lg:mt-8">
+            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex justify-center items-center flex-col p-4 lg:p-6">
               <p className="mb-1 font-medium">
                 Влажность: {weatherData.humidity}
               </p>
@@ -166,7 +166,7 @@ hover:bg-white/70 transition mt-2"
                 Давление: {weatherData.pressure}
               </p>
             </div>
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex flex-row justify-around overflow-hidden">
+            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex flex-row justify-around overflow-hidden p-4 lg:p-6">
               <div className="flex justify-center items-start flex-col w-1/2 overflow-hidden">
                 <p className="mb-1 font-medium  whitespace-nowrap sm: text-xs ">
                   Скорость ветра:
@@ -181,7 +181,7 @@ hover:bg-white/70 transition mt-2"
                 <Compass deg={weatherData.windDeg} />
               </div>
             </div>
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
+            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex justify-center items-center flex-col p-4 lg:p-6">
               <p className="mb-1 font-medium">
                 Облачность: {weatherData.clouds}
               </p>
@@ -189,7 +189,7 @@ hover:bg-white/70 transition mt-2"
                 Видимость: {weatherData.visibility}
               </p>
             </div>
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex items-center flex-col">
+            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex items-center flex-col p-4 lg:p-6">
               <p className="mb-1 ml-1 font-medium flex items-center">
                 <Sunrise className="w-5 h-5 mr-2 dark:text-white/70" />
                 Восход: {weatherData.sunrise}

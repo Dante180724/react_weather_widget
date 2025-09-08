@@ -4,9 +4,9 @@ import WeatherWidget from './components/weatherWidget/weatherWidget'
 function App() {
 
   return (
-    <>
-    <WeatherWidget />
-    </>
+    <div className="min-h-screen w-full flex items-center justify-center p-4">
+      <WeatherWidget />
+    </div>
   )
 }
 
