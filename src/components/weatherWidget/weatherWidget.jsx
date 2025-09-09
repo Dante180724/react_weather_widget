@@ -105,9 +105,9 @@ const WeatherWidget = () => {
 
   return (
     <div
-      className={`w-full  max-w-sm sm:max-w-md md:max-w-xl lg:max-w-2xl xl:max-w-7xl p-10 sm:p-6 md:p-8 rounded-2xl shadow-lg transition-all duration-300 ${
+      className={`w-full max-w-sm sm:max-w-md md:max-w-xl lg:max-w-2xl xl:max-w-7xl rounded-2xl shadow-lg transition-all duration-300 ${
         weatherStyles[weatherData.weatherIcon] || "bg-gray-200"
-      } p-[20px]`}
+      } p-6 sm:p-8 md:p-10 lg:p-12`}
     >
       <div className="flex flex-col lg:flex-row justify-center items-center gap-2 lg:gap-4">
         <input
@@ -142,7 +142,7 @@ hover:bg-white/70 transition mt-2 focus:outline-none focus:ring-2 focus:ring-whi
                 {weatherData.temperature}
               </p>
               <div className="flex flex-col sm:flex-row sm:items-center">
-                <p className="mt-2 text-gray-960">Ощущается как:</p>
+                <p className="mt-2 text-gray-960">Ощущается как: </p>
                 <p className="sm:ml-2 sm:mt-2">{weatherData.feelsLike} </p>
               </div>
             </div>

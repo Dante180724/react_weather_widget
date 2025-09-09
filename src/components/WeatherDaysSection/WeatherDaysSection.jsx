@@ -24,9 +24,11 @@ const WeatherDaysSection = ({ items }) => {
   };
 
   return (
-    <div className="mt-6 w-full bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 mt-2">
-      <h3 className="text-xl font-bold text-center pt-4">Прогноз на 5 дней</h3>
-      <div className="relative p-4 sm:p-6">
+    <div className="mt-6 gap-4 w-full bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15">
+      <h3 className="text-xl font-bold text-center pt-6 pb-4">
+        Прогноз на 5 дней
+      </h3>
+      <div className=" relative p-4 sm:p-6">
         <button
           onClick={scrollLeft}
           className="absolute left-2 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 rounded-full p-2 backdrop-blur-sm border border-white/20 transition-all duration-200"
@@ -62,7 +64,6 @@ const WeatherDaysSection = ({ items }) => {
           <ChevronRight size={20} className="text-white" />
         </button>
       </div>
-      
     </div>
   );
 };
