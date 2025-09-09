@@ -62,9 +62,7 @@ const WeatherDaysSection = ({ items }) => {
           <ChevronRight size={20} className="text-white" />
         </button>
       </div>
-      <p className="text-center text-sm text-gray-400 pb-4">
-        Инструкция для пользователя
-      </p>
+      
     </div>
   );
 };
