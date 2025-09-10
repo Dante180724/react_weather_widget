@@ -28,7 +28,7 @@ const WeatherDaysSection = ({ items }) => {
       <h3 className="text-xl font-bold text-center pt-6 pb-4">
         Прогноз на 5 дней
       </h3>
-      <div className=" relative p-4 sm:p-6">
+      <div className="relative p-4 sm:p-6">
         <button
           onClick={scrollLeft}
           className="absolute left-2 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 rounded-full p-2 backdrop-blur-sm border border-white/20 transition-all duration-200"
@@ -43,7 +43,13 @@ const WeatherDaysSection = ({ items }) => {
         >
           {items.map((row, rowIndex) => (
             <div key={rowIndex} className="flex gap-2 min-w-fit">
-              <p className="whitespace-nowrap self-center">День: </p>
+              <p className="whitespace-nowrap self-center">
+                {row[0]?.date
+                  ? new Date(row[0].date).toLocaleDateString("ru-RU", {
+                      weekday: "long",
+                    })
+                  : "День"}{" "}
+              </p>
               {row.map((item, index) => (
                 <WeatherDaysCard
                   key={index}
