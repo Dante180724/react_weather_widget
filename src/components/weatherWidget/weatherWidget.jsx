@@ -6,7 +6,7 @@ import { API_KEY } from "../../constans/API_KEY";
 import LoadingRing from "../LoadingRing/LoadingRing.jsx";
 import ErrorModal from "../ErrorModal/ErrorModal.jsx";
 import Compass from "../Compass/Compass.jsx";
-import { toCelsius, toMmHg, toKm } from "../../utils/formatValues";
+import { toCelsius, toMmHg, toKm, getHour } from "../../utils/formatValues";
 import degToCompass from "../../utils/compassFunction.js";
 import formatTime from "../../utils/time";
 import WeatherDaysSection from "../WeatherDaysSection/WeatherDaysSection.jsx";
@@ -86,7 +86,7 @@ const WeatherWidget = () => {
           if (item.dt_txt.split(" ")[0] === prev.dt_txt.split(" ")[0]) {
             items.push({
               icon: item.weather[0].icon,
-              date: item.dt_txt,
+              date: getHour(item.dt_txt),
               temp: toCelsius(item.main.temp),
             });
           } else {

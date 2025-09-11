@@ -12,3 +12,10 @@ export function toKm(b) {
   const resultDist = b / 1000 + " км";
   return resultDist;
 }
+
+export function getHour(dtTxt) {
+  // "2025-09-11 12:00:00" → ["2025-09-11", "12:00:00"]
+  const timePart = dtTxt.split(" ")[1];
+  // "12:00:00" → ["12", "00", "00"] → "12"
+  return timePart.split(":")[0];
+}
