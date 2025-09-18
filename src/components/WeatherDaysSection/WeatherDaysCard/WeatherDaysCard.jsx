@@ -1,13 +1,15 @@
 import React from "react";
 import { weatherStyles } from "../../weatherWidget/weatherStyles";
 import { getHour } from "../../../utils/formatValues";
- 
-const WeatherDaysCard = ({ key, icon, date, temp }) => {
-  const backgroundStyle = weatherStyles[icon] || "bg-gradient-to-b from-blue-200 via-blue-300 to-blue-400 text-gray-800";
-  
+
+const WeatherDaysCard = ({ icon, date, temp }) => {
+  const backgroundStyle =
+    weatherStyles[icon] ||
+    "bg-gradient-to-b from-blue-200 via-blue-300 to-blue-400 text-gray-800";
+
   return (
     <div
-      key={key}
+      data-testid="weather-days-card"
       className={`min-w-[180px] ${backgroundStyle} backdrop-blur-md rounded-2xl p-4 
                    border border-white/30 shadow-lg hover:shadow-xl
                    flex flex-col items-center justify-center

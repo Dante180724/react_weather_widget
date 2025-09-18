@@ -79,6 +79,7 @@ const WeatherWidget = () => {
     ).then((res) => {
       const data = res.json().then((json) => {
         const itemList = json.list;
+        console.log(itemList);
         const result = [];
         let items = [];
         let prev = json.list[0];
