@@ -86,7 +86,7 @@ const WeatherWidget = () => {
           if (item.dt_txt.split(" ")[0] === prev.dt_txt.split(" ")[0]) {
             items.push({
               icon: item.weather[0].icon,
-              date: getHour(item.dt_txt),
+              date: item.dt_txt,
               temp: toCelsius(item.main.temp),
             });
           } else {

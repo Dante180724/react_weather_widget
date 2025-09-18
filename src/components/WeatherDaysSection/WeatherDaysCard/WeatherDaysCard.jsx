@@ -1,6 +1,7 @@
 import React from "react";
 import { weatherStyles } from "../../weatherWidget/weatherStyles";
-
+import { getHour } from "../../../utils/formatValues";
+ 
 const WeatherDaysCard = ({ key, icon, date, temp }) => {
   const backgroundStyle = weatherStyles[icon] || "bg-gradient-to-b from-blue-200 via-blue-300 to-blue-400 text-gray-800";
   
@@ -14,7 +15,7 @@ const WeatherDaysCard = ({ key, icon, date, temp }) => {
                    cursor-pointer group`}
     >
       <p className="text-sm font-semibold mb-3 opacity-90 group-hover:opacity-100 transition-opacity">
-        {date}
+        {`${getHour(date)}:00`}
       </p>
       <div className="relative mb-3">
         <img
