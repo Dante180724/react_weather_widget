@@ -91,6 +91,11 @@ const WeatherWidget = () => {
               temp: toCelsius(item.main.temp),
             });
           } else {
+            items.push({
+              icon: item.weather[0].icon,
+              date: item.dt_txt,
+              temp: toCelsius(item.main.temp),
+            });
             result.push(items);
             items = [];
             if (itemList.indexOf(item) + 1 <= itemList.length) {
