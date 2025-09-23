@@ -138,7 +138,7 @@ hover:bg-white/70 transition mt-2 focus:outline-none focus:ring-2 focus:ring-whi
       </div>
       {!loading && firstLoad && (
         <div>
-          <div className="flex flex-col xl:flex-row ">
+          <div className="flex flex-col xl:flex-row xl:mt-6">
             <div className="xl:w-1/2 xl:mr-2">
               <div className="flex justify-center items-center w-full">
                 <div className="mt-5">
@@ -165,7 +165,8 @@ hover:bg-white/70 transition mt-2 focus:outline-none focus:ring-2 focus:ring-whi
                   </p>
                 </div>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-4 mt-6 lg:mt-8">
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-1 gap-4 mt-6 lg:mt-8">
                 <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex justify-center items-center flex-col p-4 lg:p-6">
                   <p className="mb-1 font-medium">
                     Влажность: {weatherData.humidity}
