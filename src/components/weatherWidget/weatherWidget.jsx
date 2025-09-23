@@ -138,7 +138,7 @@ hover:bg-white/70 transition mt-2 focus:outline-none focus:ring-2 focus:ring-whi
       </div>
       {!loading && firstLoad && (
         <div>
-          <div className="flex flex-col xl:flex-row xl:mt-6">
+          <div className="flex flex-col xl:flex-row xl:mt-6 xl:bg-white/5 xl:rounded-2xl xl:shadow-[0_4px_30px_rgba(0,0,0,0.1)] xl:backdrop-blur-sm xl:border xl:border-white/15 xl:p-4">
             <div className="xl:w-1/2 xl:mr-2">
               <div className="flex justify-center items-center w-full">
                 <div className="mt-5">
