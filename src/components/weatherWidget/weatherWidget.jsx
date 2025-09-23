@@ -138,75 +138,81 @@ hover:bg-white/70 transition mt-2 focus:outline-none focus:ring-2 focus:ring-whi
       </div>
       {!loading && firstLoad && (
         <div>
-          <div className="flex justify-center items-center w-full">
-            <div className="mt-5">
-              <h2 className="text-2xl font-bold">
-                {weatherData.resCity}, {weatherData.county}
-              </h2>
+          <div className="flex flex-col xl:flex-row ">
+            <div className="xl:w-1/2 xl:mr-2">
+              <div className="flex justify-center items-center w-full">
+                <div className="mt-5">
+                  <h2 className="text-2xl font-bold">
+                    {weatherData.resCity}, {weatherData.county}
+                  </h2>
 
-              <p className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold">
-                {weatherData.temperature}
-              </p>
-              <div className="flex flex-col sm:flex-row">
-                <p className="mt-2 text-gray-960">Ощущается как: </p>
-                <p className="sm:ml-2 sm:mt-2">{weatherData.feelsLike} </p>
+                  <p className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold">
+                    {weatherData.temperature}
+                  </p>
+                  <div className="flex flex-col sm:flex-row">
+                    <p className="mt-2 text-gray-960">Ощущается как: </p>
+                    <p className="sm:ml-2 sm:mt-2">{weatherData.feelsLike} </p>
+                  </div>
+                </div>
+                <div className="flex flex-col items-center justify-center sm: md:ml-5 lg:ml-5">
+                  <img
+                    src={`https://openweathermap.org/img/wn/${weatherData.weatherIcon}@2x.png`}
+                    alt={weatherData.weatherDescription}
+                    className="w-20 h-20 mt-[20px] ml-4 sm:mt-[38px] md:mt-[46px] lg:mt-[60px] xl:w-25 xl:h-25 xl:mt-[64px]"
+                  />
+                  <p className="capitalize ml-4 sm:mb-3 md:mb-2 lg:mb-2">
+                    {weatherData.weatherDescription}
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-4 mt-6 lg:mt-8">
+                <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex justify-center items-center flex-col p-4 lg:p-6">
+                  <p className="mb-1 font-medium">
+                    Влажность: {weatherData.humidity}
+                  </p>
+                  <p className="mt-1 font-medium">
+                    Давление: {weatherData.pressure}
+                  </p>
+                </div>
+                <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex flex-row justify-around overflow-hidden p-4 lg:p-6">
+                  <div className="flex justify-center items-start flex-col w-1/2 overflow-hidden">
+                    <p className="mb-1 font-medium  whitespace-nowrap sm: text-xs ">
+                      Скорость ветра:
+                    </p>
+                    <p className="ml-4 text-lg">{weatherData.windSpeed}</p>
+                    <p className="mt-1 text-xl whitespace-nowrap sm:text-xs  ">
+                      Направление ветра:
+                    </p>
+                    <p className="ml-8 text-lg">{weatherData.windDir}</p>
+                  </div>
+                  <div className="ml-1 flex justify-center items-center  ">
+                    <Compass deg={weatherData.windDeg} />
+                  </div>
+                </div>
+                <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex justify-center items-center flex-col p-4 lg:p-6">
+                  <p className="mb-1 font-medium">
+                    Облачность: {weatherData.clouds}
+                  </p>
+                  <p className="mt-1 font-medium">
+                    Видимость: {weatherData.visibility}
+                  </p>
+                </div>
+                <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex items-center flex-col p-4 lg:p-6">
+                  <p className="mb-1 ml-1 font-medium flex items-center">
+                    <Sunrise className="w-5 h-5 mr-2 dark:text-white/70" />
+                    Восход: {weatherData.sunrise}
+                  </p>
+                  <p className="mt-1 mr-2 font-medium flex items-center">
+                    <Sunset className="w-5 h-5 mr-2 dark:text-white/70" />
+                    Закат: {weatherData.sunset}
+                  </p>
+                </div>
               </div>
             </div>
-            <div className="flex flex-col items-center justify-center sm: md:ml-5 lg:ml-5">
-              <img
-                src={`https://openweathermap.org/img/wn/${weatherData.weatherIcon}@2x.png`}
-                alt={weatherData.weatherDescription}
-                className="w-20 h-20 mt-[20px] ml-4 sm:mt-[38px] md:mt-[46px] lg:mt-[60px] xl:w-25 xl:h-25 xl:mt-[64px]"
-              />
-              <p className="capitalize ml-4 sm:mb-3 md:mb-2 lg:mb-2">
-                {weatherData.weatherDescription}
-              </p>
+            <div className="xl:w-1/2 xl:ml-2">
+              <WeatherDaysSection items={weatherDays} />
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-4 mt-6 lg:mt-8">
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex justify-center items-center flex-col p-4 lg:p-6">
-              <p className="mb-1 font-medium">
-                Влажность: {weatherData.humidity}
-              </p>
-              <p className="mt-1 font-medium">
-                Давление: {weatherData.pressure}
-              </p>
-            </div>
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex flex-row justify-around overflow-hidden p-4 lg:p-6">
-              <div className="flex justify-center items-start flex-col w-1/2 overflow-hidden">
-                <p className="mb-1 font-medium  whitespace-nowrap sm: text-xs ">
-                  Скорость ветра:
-                </p>
-                <p className="ml-4 text-lg">{weatherData.windSpeed}</p>
-                <p className="mt-1 text-xl whitespace-nowrap sm:text-xs  ">
-                  Направление ветра:
-                </p>
-                <p className="ml-8 text-lg">{weatherData.windDir}</p>
-              </div>
-              <div className="ml-1 flex justify-center items-center  ">
-                <Compass deg={weatherData.windDeg} />
-              </div>
-            </div>
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex justify-center items-center flex-col p-4 lg:p-6">
-              <p className="mb-1 font-medium">
-                Облачность: {weatherData.clouds}
-              </p>
-              <p className="mt-1 font-medium">
-                Видимость: {weatherData.visibility}
-              </p>
-            </div>
-            <div className="bg-white/5 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-sm border border-white/15 flex items-center flex-col p-4 lg:p-6">
-              <p className="mb-1 ml-1 font-medium flex items-center">
-                <Sunrise className="w-5 h-5 mr-2 dark:text-white/70" />
-                Восход: {weatherData.sunrise}
-              </p>
-              <p className="mt-1 mr-2 font-medium flex items-center">
-                <Sunset className="w-5 h-5 mr-2 dark:text-white/70" />
-                Закат: {weatherData.sunset}
-              </p>
-            </div>
-          </div>
-          <WeatherDaysSection items={weatherDays} />
           <p
             className={`mt-6 px-4 py-2 rounded-full backdrop-blur-sm inline-block font-medium text-sm border
   ${
