@@ -39,17 +39,18 @@ const WeatherDaysSection = ({ items }) => {
 
         <div
           ref={scrollContainerRef}
-          className="overflow-x-auto overflow-y-hidden hide-scrollbar flex flex-col gap-2 w-[calc(100%-40px)]"
+          className="overflow-x-auto overflow-y-hidden hide-scrollbar grid grid-col-5 gap-2 w-[calc(100%-40px)]"
         >
           {items.map((row, rowIndex) => (
-            <div key={rowIndex} className="flex gap-2 min-w-fit">
-              <p className="whitespace-nowrap self-center">
+            <div key={rowIndex} className="gap-2 min-w-fit">
+              <p className="w-[11%] whitespace-nowrap font-semibold m-1">
                 {row[0]?.date
                   ? new Date(row[0].date).toLocaleDateString("ru-RU", {
                       weekday: "long",
                     })
                   : "День"}{" "}
               </p>
+              <div className="flex flex-row gap-1.5">
               {row.map((item, index) => (
                 <WeatherDaysCard
                   key={index}
@@ -58,6 +59,7 @@ const WeatherDaysSection = ({ items }) => {
                   temp={item.temp}
                 />
               ))}
+              </div>
             </div>
           ))}
         </div>
