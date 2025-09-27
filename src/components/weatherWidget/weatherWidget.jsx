@@ -2,6 +2,7 @@
 import React from "react";
 import { useState } from "react";
 import { Sunrise, Sunset } from "lucide-react";
+import { motion } from "framer-motion";
 import { weatherStyles } from "./weatherStyles";
 import { API_KEY } from "../../constans/API_KEY";
 import LoadingRing from "../LoadingRing/LoadingRing.jsx";
@@ -114,7 +115,7 @@ const WeatherWidget = () => {
     <div
       className={`w-full max-w-sm sm:max-w-md md:max-w-xl lg:max-w-2xl xl:max-w-7xl rounded-2xl shadow-lg transition-all duration-300 ${
         weatherStyles[weatherData.weatherIcon] || "bg-gray-200"
-      } p-4 sm:p-8 md:p-10 lg:p-12`}
+      } p-4 sm:p-6 md:p-6 lg:p-6`}
     >
       <div className="flex flex-col lg:flex-row justify-center items-center gap-2 lg:gap-4">
         <input
@@ -141,8 +142,13 @@ hover:bg-white/70 transition mt-2 focus:outline-none focus:ring-2 focus:ring-whi
         <div>
           <div className="flex flex-col xl:flex-row xl:mt-6 xl:bg-white/5 xl:rounded-2xl xl:shadow-[0_4px_30px_rgba(0,0,0,0.1)] xl:backdrop-blur-sm xl:border xl:border-white/15 xl:p-4">
             <div className="xl:w-1/2 xl:mr-2">
+            <motion.div
+        initial={{ opacity: 0, y:30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
               <div className="flex justify-center items-center w-full">
-                <div className="mt-5">
+                <div className="mt-3">
                   <h2 className="text-2xl font-bold">
                     {weatherData.resCity}, {weatherData.county}
                   </h2>
@@ -159,7 +165,7 @@ hover:bg-white/70 transition mt-2 focus:outline-none focus:ring-2 focus:ring-whi
                   <img
                     src={`https://openweathermap.org/img/wn/${weatherData.weatherIcon}@2x.png`}
                     alt={weatherData.weatherDescription}
-                    className="w-20 h-20 mt-[20px] ml-4 sm:mt-[38px] md:mt-[46px] lg:mt-[60px] xl:w-25 xl:h-25 xl:mt-[64px]"
+                    className="w-20 h-20 mt-[20px] ml-4 sm:mt-[35px] md:mt-[40px] lg:mt-[55px] xl:w-25 xl:h-25 xl:mt-[60px]"
                   />
                   <p className="capitalize ml-4 sm:mb-3 md:mb-2 lg:mb-2">
                     {weatherData.weatherDescription}
@@ -210,6 +216,7 @@ hover:bg-white/70 transition mt-2 focus:outline-none focus:ring-2 focus:ring-whi
                   </p>
                 </div>
               </div>
+              </motion.div>
             </div>
             <div className="xl:w-1/2 xl:ml-2">
               <WeatherDaysSection items={weatherDays} />
