@@ -223,7 +223,7 @@ hover:bg-white/70 transition mt-2 focus:outline-none focus:ring-2 focus:ring-whi
             </div>
           </div>
           <p
-            className={`mt-6 px-4 py-2 rounded-full backdrop-blur-sm inline-block font-medium text-sm border
+            className={`mt-4 px-4 py-2 rounded-full backdrop-blur-sm inline-block font-medium text-sm border
   ${
     ["01n", "02n", "03n", "04n", "09n", "10n", "11n", "13n", "50n"].includes(
       weatherData.weatherIcon
