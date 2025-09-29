@@ -54,7 +54,7 @@ const WeatherDaysCard = ({ icon, date, temp }) => {
                  transition-all duration-300`}
     >
       <p className="text-sm font-semibold opacity-70">
-        {`${getHour(date)}:00`}
+        {`${getHour(date)}`}
       </p>
 
       <div className="flex-1 flex items-center justify-center">

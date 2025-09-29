@@ -13,9 +13,25 @@ export function toKm(b) {
   return resultDist;
 }
 
-export function getHour(dtTxt) {
-  // "2025-09-11 12:00:00" → ["2025-09-11", "12:00:00"]
-  const timePart = dtTxt.split(" ")[1];
-  // "12:00:00" → ["12", "00", "00"] → "12"
-  return timePart.split(":")[0];
+// Функция для получения даты и месяца
+export function getDateMonth(dtTxt) {
+  const datePart = dtTxt.split(" ")[0];
+  const dateObj = new Date(datePart);
+  const day = dateObj.getDate();
+
+  const months = [
+    "января", "февраля", "марта", "апреля", "мая", "июня",
+    "июля", "августа", "сентября", "октября", "ноября", "декабря"
+  ];
+
+  const month = months[dateObj.getMonth()]; // getMonth() возвращает 0-11
+  return `${day} ${month}`;
 }
+
+
+export function getHour(dtTxt) {
+  const timePart = dtTxt.split(" ")[1]; // "12:00:00"
+  const hour = timePart.split(":")[0];
+  return `${hour}:00`;
+}
+
