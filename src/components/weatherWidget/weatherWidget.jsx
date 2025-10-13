@@ -9,9 +9,11 @@ import Compass from "../Compass/Compass.jsx";
 import { toCelsius, toMmHg, toKm } from "../../utils/formatValues";
 import degToCompass from "../../utils/compassFunction.js";
 import formatTime from "../../utils/time";
+import internetConnectionStatus from "../../utils/internetConnectionStatus.js";
 import WeatherDaysSection from "../WeatherDaysSection/WeatherDaysSection.jsx";
 
 const WeatherWidget = () => {
+  const isOnline = internetConnectionStatus();
   const [weatherDays, setWeatherDays] = useState([]);
   const [city, setCity] = useState("");
   const [loading, setLoading] = useState(false);
@@ -37,7 +39,12 @@ const WeatherWidget = () => {
     dt: "",
   });
 
+
   function handleWeather() {
+    if (!isOnline) {
+      setShowError(true);
+      return;
+    }
     setLoading(true);
     setFirstLoad(true);
     fetch(
@@ -120,6 +127,18 @@ const WeatherWidget = () => {
     >
       {/* Поиск */}
       <div className="flex flex-col lg:flex-row justify-center items-center gap-3 lg:gap-4">
+        {/* Статус соединения */}
+        <div className="flex justify-center mt-2">
+          <p
+            className={`text-sm font-medium px-3 py-1 rounded-full border
+              ${isOnline
+                ? "text-green-600 border-green-500 bg-green-100/40"
+                : "text-red-600 border-red-500 bg-red-100/40"
+              }`}
+          >
+            {isOnline ? "🟢 Онлайн" : "🔴 Оффлайн"}
+          </p>
+        </div>
         <input
           className="w-full lg:flex-1 rounded-full py-3 px-6 text-gray-800 font-bold text-base md:text-lg
           bg-white/60 backdrop-blur-md border border-white/70 
@@ -152,7 +171,7 @@ const WeatherWidget = () => {
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
               >
                 <div className="flex justify-center items-center w-full">
                   <div className="mt-2">
@@ -180,30 +199,33 @@ const WeatherWidget = () => {
 
                 {/* Информация */}
                 <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-1 gap-4 mt-6 lg:mt-8">
-                  <div className="bg-white/5 rounded-2xl shadow-md backdrop-blur-sm border border-white/15 flex flex-col justify-center items-center p-4">
-                    <p className="font-medium">Влажность: {weatherData.humidity}</p>
-                    <p className="mt-1 font-medium">Давление: {weatherData.pressure}</p>
-                  </div>
+                  <ul className="bg-white/5 rounded-2xl shadow-md backdrop-blur-sm border border-white/15 flex flex-col justify-center items-center p-4">
+                    <li className="font-medium">Влажность: {weatherData.humidity}</li>
+                    <li className="mt-1 font-medium">Давление: {weatherData.pressure}</li>
+                  </ul>
                   <div className="bg-white/5 rounded-2xl shadow-md backdrop-blur-sm border border-white/15 flex flex-row justify-around items-center p-4">
-                    <div className="flex flex-col justify-center">
-                      <p className="font-medium">Скорость: {weatherData.windSpeed}</p>
-                      <p className="mt-1 font-medium">Направление: {weatherData.windDir}</p>
-                    </div>
+                    <ul className="flex flex-col items-center">
+                      <li className="font-medium">Скорость: {weatherData.windSpeed}</li>
+                      <li className="mt-1 font-medium">Направление: {weatherData.windDir}</li>
+                    </ul>
                     <Compass deg={weatherData.windDeg}/>
                   </div>
+                  <ul className="bg-white/5 rounded-2xl shadow-md backdrop-blur-sm border border-white/15 flex flex-col justify-center items-center p-4">
+                    <li className="font-medium">Облачность: {weatherData.clouds}</li>
+                    <li className="mt-1 font-medium">Видимость: {weatherData.visibility}</li>
+                  </ul>
                   <div className="bg-white/5 rounded-2xl shadow-md backdrop-blur-sm border border-white/15 flex flex-col justify-center items-center p-4">
-                    <p className="font-medium">Облачность: {weatherData.clouds}</p>
-                    <p className="mt-1 font-medium">Видимость: {weatherData.visibility}</p>
-                  </div>
-                  <div className="bg-white/5 rounded-2xl shadow-md backdrop-blur-sm border border-white/15 flex flex-col justify-center items-center p-4">
-                    <p className="flex items-center font-medium">
-                      <Sunrise className="w-5 h-5 mr-2" />
+                    <ul>
+                    <li className="flex items-center font-medium">
+                      <Sunrise className="w-5 h-5" />
                       Восход: {weatherData.sunrise}
-                    </p>
-                    <p className="mt-1 flex items-center font-medium">
-                      <Sunset className="w-5 h-5 mr-2" />
+                    </li>
+                    <li className="mt-1 flex items-center font-medium">
+                      <Sunset className="w-5 h-5" />
                       Закат: {weatherData.sunset}
-                    </p>
+                    </li>
+                    
+                  </ul>
                   </div>
                 </div>
               </motion.div>
