@@ -3,7 +3,7 @@ import { Sunrise, Sunset } from "lucide-react";
 import { motion } from "framer-motion";
 import { weatherStyles } from "./weatherStyles";
 import { API_KEY } from "../../constans/API_KEY";
-import LoadingRing from "../LoadingRing/LoadingRing.jsx";
+import LoadingRing from "../loadingRing/loadingRing.jsx";
 import ErrorModal from "../ErrorModal/ErrorModal.jsx";
 import Compass from "../Compass/Compass.jsx";
 import { toCelsius, toMmHg, toKm } from "../../utils/formatValues";
