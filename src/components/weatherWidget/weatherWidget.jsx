@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Sunrise, Sunset } from "lucide-react";
 import { motion } from "framer-motion";
 import { weatherStyles } from "./weatherStyles";
-import { API_KEY } from "../../constans/API_KEY";
 import LoadingRing from "../loadingRing/loadingRing.jsx";
 import ErrorModal from "../ErrorModal/ErrorModal.jsx";
 import Compass from "../Compass/Compass.jsx";
@@ -11,6 +10,8 @@ import degToCompass from "../../utils/compassFunction.js";
 import formatTime from "../../utils/time";
 import internetConnectionStatus from "../../utils/internetConnectionStatus.js";
 import WeatherDaysSection from "../WeatherDaysSection/WeatherDaysSection.jsx";
+
+const API_KEY = import.meta.env.VITE_API_KEY;
 
 const WeatherWidget = () => {
   const isOnline = internetConnectionStatus();
@@ -121,7 +122,7 @@ const WeatherWidget = () => {
   return (
     <div
       className={`w-full max-w-sm sm:max-w-md md:max-w-xl lg:max-w-2xl xl:max-w-7xl 
-      rounded-2xl shadow-lg transition-all duration-300 
+      rounded-2xl shadow-lg transition-all duration-300 select-none
       ${weatherStyles[weatherData.weatherIcon] || "bg-gray-200"} 
       p-4`}
     >
@@ -140,7 +141,7 @@ const WeatherWidget = () => {
           </p>
         </div>
         <input
-          className="w-full lg:flex-1 rounded-full py-3 px-6 text-gray-800 font-bold text-base md:text-lg
+          className="w-full lg:flex-1 rounded-full py-3 px-6 text-gray-800 font-bold text-base md:text-lg select-text
           bg-white/60 backdrop-blur-md border border-white/70 
           hover:bg-white/70 transition focus:outline-none focus:ring-2 focus:ring-white/50"
           value={city}
@@ -239,7 +240,7 @@ const WeatherWidget = () => {
 
           {/* Время обновления */}
           <p
-            className={`mt-3 sm:mt-4 px-4 py-2 rounded-full backdrop-blur-sm inline-block font-medium text-sm border
+            className={`flex justify-center items-center mt-3 sm:mt-4 px-4 py-2 rounded-full backdrop-blur-sm  w-fit mx-auto font-medium text-sm border
             ${
               isDarkBg
                 ? "bg-white/15 text-white/90 border-white/20"

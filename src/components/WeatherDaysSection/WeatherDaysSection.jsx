@@ -47,7 +47,7 @@ const WeatherDaysSection = ({ items, mainIcon }) => {
         {/* Список дней */}
         <div
           ref={scrollContainerRef}
-          className="overflow-x-auto hide-scrollbar flex flex-col gap-6 scroll-smooth"
+          className="overflow-x-auto overflow-y-hidden hide-scrollbar flex flex-col gap-6 scroll-smooth"
         >
           {items.map((row, rowIndex) => {
             const firstItem = row[0];

@@ -1,12 +1,91 @@
-# React + Vite
+# React Weather Widget
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Адаптивный погодный виджет на React с текущей погодой и прогнозом на пять дней. Данные загружаются из OpenWeatherMap, а оформление меняется в зависимости от погодных условий и времени суток.
 
-Currently, two official plugins are available:
+**Live demo: [https://react-weather-widget-six.vercel.app](https://react-weather-widget-six.vercel.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Возможности
 
-## Expanding the ESLint configuration
+- Поиск погоды по названию города.
+- Текущая температура и температура «ощущается как», описание погоды и иконка.
+- Влажность, давление, облачность и видимость.
+- Скорость и направление ветра с компасом.
+- Время восхода, заката и обновления данных с учётом часового пояса города.
+- Прогноз на пять дней с интервалом в три часа и горизонтальной прокруткой карточек.
+- Индикация подключения к интернету, состояние загрузки и окно ошибки.
+- Адаптивная вёрстка, анимации и полупрозрачные панели на градиентном фоне.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Технологии
+
+- React 19 и JavaScript.
+- Vite 7 для разработки и сборки.
+- Tailwind CSS 4 для оформления.
+- Framer Motion для анимаций.
+- Lucide React для иконок интерфейса.
+- OpenWeatherMap API: текущая погода и прогноз.
+
+## Локальный запуск
+
+Понадобятся Node.js версии 20.19+ в ветке 20.x либо 22.12+ и npm.
+
+1. Склонируйте репозиторий и установите зависимости:
+
+   ```bash
+   git clone https://github.com/Dante180724/react_weather_widget.git
+   cd react_weather_widget
+   npm ci
+   ```
+
+2. Получите API-ключ в [OpenWeatherMap](https://openweathermap.org/api) с доступом к текущей погоде и прогнозу на пять дней.
+
+3. Создайте файл `.env` в корне проекта и добавьте ключ:
+
+   ```env
+   VITE_API_KEY=ваш_ключ_openweathermap
+   ```
+
+   Можно скопировать шаблон: `cp .env.example .env`. Файл `.env` исключён из Git через `.gitignore`.
+
+4. Запустите сервер разработки:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Откройте адрес из терминала, введите город, например `Москва`, и нажмите «Показать погоду».
+
+Для загрузки погоды требуется подключение к интернету и действующий API-ключ.
+
+## Команды
+
+| Команда | Назначение |
+| --- | --- |
+| `npm run dev` | Запуск сервера разработки |
+| `npm run build` | Сборка приложения в каталог `dist` |
+| `npm run preview` | Локальный просмотр готовой сборки |
+| `npm run lint` | Проверка кода с помощью ESLint |
+
+Для просмотра сборки выполните:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Структура проекта
+
+```text
+.env                        — локальный API-ключ, не хранится в Git
+public/weather.svg          — иконка вкладки браузера
+src/
+├── components/
+│   ├── weatherWidget/       — поиск, загрузка погоды и стили по погодным условиям
+│   ├── WeatherDaysSection/  — прогноз и карточки погоды
+│   ├── Compass/             — направление ветра
+│   ├── loadingRing/         — индикатор загрузки
+│   └── ErrorModal/          — окно ошибки
+├── utils/                  — форматирование значений, времени и направления ветра
+├── App.jsx                 — корневой компонент
+├── main.jsx                — точка входа
+└── index.css               — общие стили
+```
